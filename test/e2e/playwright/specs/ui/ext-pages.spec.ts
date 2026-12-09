@@ -688,7 +688,8 @@ test('turning a component off warns, then removes every trace of it from the dra
   await page.getByRole('button', { name: 'Turn off and delete', exact: true }).click();
   await expect(msg).toBeHidden({ timeout: READY });
   await page.locator('button:has-text("Save")').first().click();
-  await expect(page.locator('.sync-msg, .save-msg').first()).toBeVisible({ timeout: READY }).catch(() => {});
+  await expect(page.locator('.save-msg')).toBeVisible({ timeout: READY });
+  await expect(page.locator('.save-msg')).toContainText('Saved to your browser (local).', { timeout: READY });
 
   // Inspect the SAVED draft, not the screen: dormant configuration is
   // invisible by definition — a grid with no row to open it and no
